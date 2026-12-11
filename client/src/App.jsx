@@ -100,6 +100,7 @@ const Freelance = lazyRetry(() => import("./pages/Freelance.jsx"));
 const MboppiBoost = lazyRetry(() => import("./pages/MboppiBoost.jsx"));
 const Services = lazyRetry(() => import("./pages/Services.jsx"));
 const Logiciels = lazyRetry(() => import("./pages/Logiciels.jsx"));
+const LogicielDetail = lazyRetry(() => import("./pages/LogicielDetail.jsx"));
 const SalesFunnelBuilder = lazyRetry(() => import("./pages/SalesFunnelBuilder.jsx"));
 const SalesFunnelLanding = lazyRetry(() => import("./pages/SalesFunnelLanding.jsx"));
 const MboppiBoostOrder = lazyRetry(() => import("./pages/MboppiBoostOrder.jsx"));
@@ -716,6 +717,11 @@ export default function App() {
             <Route path="/mboppi-boost" element={<MboppiBoost />} />
             <Route path="/services" element={<Services />} />
             <Route path="/logiciels" element={<Logiciels />} />
+            <Route path="/logiciels/liguad" element={<LogicielDetail slug="liguad" />} />
+            <Route
+              path="/logiciels/holy-voice"
+              element={<LogicielDetail slug="holy-voice" />}
+            />
             <Route path="/tunnel/creer" element={<SalesFunnelBuilder />} />
             <Route path="/tunnel/:slug" element={<SalesFunnelLanding />} />
             <Route path="/mboppi-boost/commander/:serviceId" element={<MboppiBoostOrder />} />

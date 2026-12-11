@@ -6,7 +6,7 @@ Contexte de travail pour toute session IA sur ce dépôt. Lire ce fichier avant 
 
 Marketplace **Mboppi** (Cameroun et Afrique) : vente en ligne, boutiques physiques, vendeurs indépendants, créateurs, livreurs, commandes par téléphone/WhatsApp et paiement mobile.
 
-- **Client** : React 18 + Vite 5 (`client/`, dev 5173, proxy `/api` → `localhost:4000`), version `1.57.265`.
+- **Client** : React 18 + Vite 5 (`client/`, dev 5173, proxy `/api` → `localhost:4000`), version `1.57.268`.
 - **Serveur** : Express 4 (`server/`, port 4000), PostgreSQL via Supabase (`server/db.js` : `DATABASE_URL_POOLED`, fallback `DATABASE_URL`, `ssl rejectUnauthorized: false` ; exports `q()`, `withTransaction()`, `initDb()`).
 - **Finance** : `server/services/payouts.js` — `computeRedistribution`, `normalizeWalletPrimary`, seuils de commission. Il n'existe **pas** de `server/finance.js`.
 - **Déploiement** : Vercel, entrée serverless `api/index.js` → `server/app.js` + `initDb()`. `vercel.json` route `/api/*`, `/produit/:id`, `/boutique/:id`, `/createur/:id`, `/ville/:x`, `/offre/:id`, `/sitemap.xml`, `/` vers l'API, le reste vers le SPA.
@@ -192,7 +192,7 @@ Créés par `initDb()` : `users`, `products`, `sales`, `offers`, `orders`, `push
 ## Conventions de dev (IMPORTANT)
 
 1. **Ne jamais committer sans demande explicite.** Quand le user demande « deployer » / « mettre en ligne » : bump + commit + push.
-2. **Bump de version à chaque déploiement** : `client/package.json` + `client/package-lock.json` (lignes 3 **et** 9, ne pas toucher les entrées deps `loose-envify@1.8.3` / `update-browserslist-db@1.8.3`) + `package.json` racine. PWA : `client/public/sw.js` CACHE_NAME `mboppi-vXXX` incrémenté. État actuel : **1.57.265 / mboppi-v497**.
+2. **Bump de version à chaque déploiement** : `client/package.json` + `client/package-lock.json` (lignes 3 **et** 9, ne pas toucher les entrées deps `loose-envify@1.8.3` / `update-browserslist-db@1.8.3`) + `package.json` racine. PWA : `client/public/sw.js` CACHE_NAME `mboppi-vXXX` incrémenté. État actuel : **1.57.269 / mboppi-v501**.
 3. **Build** : `npm run build` dans `client/` (le hash du JS local diffère de celui de Vercel pour des raisons d'environnement ; vérifier le déploiement via le CSS hash ou en cherchant une chaîne caractéristique du nouveau code dans le JS servi).
 4. **Vérifier le déploiement** : attendre ~75–90 s après push, puis `curl` sur `https://mboppi-mboppi.vercel.app/` (header `Accept: text/html` pour le HTML SEO) et chercher le hash CSS/JS du build local ; tester les API concernées.
 5. Commandes utiles : `node --check server/routes/*.js` pour la syntaxe serveur.
@@ -213,7 +213,13 @@ Pilotés par l'environnement : `client/src/config.js` (`BASE_URL` ← `VITE_SITE
 Restent en dur **volontairement** : `.github/workflows/keepalive.yml` (ping sur l'alias `vercel.app`, toujours valide). Le lien Trustpilot du footer (`Footer.jsx`) pointe depuis 1.57.93 vers le **profil revendiqué du nouveau domaine** (`https://fr.trustpilot.com/review/mboppishop.com`).
 
 ## Historique récent des modifications
-(Changelog partiel — version courante **1.57.265** / cache PWA **mboppi-v497**. Les entrées ci-dessous s'arrêtent à 1.52.2 ; les versions 1.57.x sont résumées en fin de liste.)
+(Changelog partiel — version courante **1.57.269** / cache PWA **mboppi-v501**. Les entrées ci-dessous s'arrêtent à 1.52.2 ; les versions 1.57.x sont résumées en fin de liste.)
+
+- **1.57.269** : **Logiciels — APK Holy Voice 1.0.1** — les APK Android 64 bits et 32 bits de Holy Voice sont reconstruits (version **1.0.1**, build 2) et republiés dans `client/public/downloads/`. Nouveauté côté application : le bouton « Partager l'application » de l'accueil ouvre désormais le **partage système** (WhatsApp, SMS, etc.) avec le lien officiel `https://www.mboppishop.com/logiciels/holy-voice` au lieu d'ouvrir le navigateur. Fiche mise à jour (version 1.0.1, noms de fichiers versionnés). Cache PWA v501.
+
+- **1.57.268** : **Logiciels — fiches de présentation dédiées** — chaque application dispose de sa propre page : `/logiciels/liguad` et `/logiciels/holy-voice` (héro avec icône, description, fonctionnalités, informations version/taille/plateforme/connexion/prix, bloc de téléchargement APK et renvoi vers l'autre logiciel). Les cartes de `/logiciels` sont entièrement cliquables et ouvrent ces fiches ; les boutons du héro deviennent « Découvrir LIGUAD » / « Découvrir Holy Voice ». Données centralisées dans `client/src/data/logiciels.js`, icône partagée `LogicielIcon.jsx`, traductions fr/en/es/ar, URLs ajoutées au sitemap. Cache PWA v500.
+- **1.57.267** : **Logiciels — Holy Voice téléchargeable** — la page `/logiciels` propose désormais **Holy Voice** (recueil de 800 chants hors connexion) à côté de LIGUAD : icône de l'application, fiche descriptive (version 1.0.0, Android 7.0+, 19 Mo), bouton **APK 64 bits** (`/downloads/holy-voice-android-arm64.apk`) et lien **32 bits pour anciens appareils** (`/downloads/holy-voice-android-arm32.apk`), téléchargements directs avec nom de fichier versionné. Hero, badge, description SEO et grille (2 colonnes) mis à jour ; traductions fr/en/es/ar. Cache PWA v499.
+- **1.57.266** : **Logiciels — LIGUAD téléchargeable** — la page `/logiciels` devient une page de téléchargement : fiche LIGUAD pour Android (version 0.1.0, Android 8.0+), bouton APK direct `/downloads/liguad-android.apk`, note sur l'autorisation d'installation, hero et SEO réécrits, traductions en/es/ar. Cache PWA v498.
 
 - **1.57.265** : **Campagnes IA — logo du site et thèmes multiples** — le badge 🤖 de la file d'attente est remplacé par le **logo MboppiShop** (`/navbar-logo.png`, aussi en en-tête de section et dans l'aperçu du brouillon). « Thèmes à privilégier » devient une **sélection multiple** de 8 thèmes (produits digitaux, produits physiques, formations, créateurs, suivi/livraison, communauté/contact, soutien, FAQ) : l'IA en tire un au hasard à chaque campagne ; aucun coché = tous les thèmes. Les consignes libres restent possibles via « Consignes complémentaires ». Réglage persisté dans `campaign_ai_settings.themes`, validé côté serveur (`AI_THEMES`) et renvoyé par `GET /api/admin/campaigns/ai`. Validé : `node --check` serveur, build Vite ✓. Cache PWA v497.
 
